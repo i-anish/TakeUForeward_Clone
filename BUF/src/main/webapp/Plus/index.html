@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUF+</title>
+
+    <link rel="stylesheet" href="/BUF/style.css?v=2">
+    <link rel="icon" type="image/x-icon" href="/BUF/bLogo.png">
+
+    <script>
+        
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo" style="margin-top: 15px;">
+            <img alt="Tuf Logo" width="200px" height="200px" src="/BUF/BoostUForward logo with upward arrow.png"
+                style="color: #0a0a0a;">
+        </div>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="/BUF/Home/index.jsp">
+                        <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M9 21H4C3.44772 21 3 20.5523 3 20V12.4142C3 12.149 3.10536 11.8946 3.29289 11.7071L11.2929 3.70711C11.6834 3.31658 12.3166 3.31658 12.7071 3.70711L20.7071 11.7071C20.8946 11.8946 21 12.149 21 12.4142V20C21 20.5523 20.5523 21 20 21H15M9 21H15M9 21V15C9 14.4477 9.44772 14 10 14H14C14.5523 14 15 14.4477 15 15V21"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>Home
+                    </a>
+                </li>
+                <li>
+                    <a href="/BUF/Plus/Home/index.jsp">
+                        <svg viewBox="-2.4 -2.4 28.80 28.80" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            stroke="#bc2424">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <path
+                                    d="M13 12C13 11.4477 13.4477 11 14 11H19C19.5523 11 20 11.4477 20 12V19C20 19.5523 19.5523 20 19 20H14C13.4477 20 13 19.5523 13 19V12Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                                <path
+                                    d="M4 5C4 4.44772 4.44772 4 5 4H9C9.55228 4 10 4.44772 10 5V12C10 12.5523 9.55228 13 9 13H5C4.44772 13 4 12.5523 4 12V5Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                                <path
+                                    d="M4 17C4 16.4477 4.44772 16 5 16H9C9.55228 16 10 16.4477 10 17V19C10 19.5523 9.55228 20 9 20H5C4.44772 20 4 19.5523 4 19V17Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                                <path
+                                    d="M13 5C13 4.44772 13.4477 4 14 4H19C19.5523 4 20 4.44772 20 5V7C20 7.55228 19.5523 8 19 8H14C13.4477 8 13 7.55228 13 7V5Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                            </g>
+                        </svg>Plus Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/BUF/Plus/#pricing">
+                        <svg fill="currentColor" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <path
+                                    d="M36.6,20.5a2.05,2.05,0,0,1,2.1,2.1V24a2.05,2.05,0,0,1-2.1,2.1H30.3a4.19,4.19,0,0,0-4.2,4V69.7a4.19,4.19,0,0,0,4,4.2H69.7a4.19,4.19,0,0,0,4.2-4V63.4A2.05,2.05,0,0,1,76,61.3h1.4a2.05,2.05,0,0,1,2.1,2.1v7.7a8.39,8.39,0,0,1-8.4,8.4H28.9a8.39,8.39,0,0,1-8.4-8.4V28.9a8.39,8.39,0,0,1,8.4-8.4Z"
+                                    fill-rule="evenodd"></path>
+                                <g>
+                                    <path
+                                        d="M54.6,24l10.4.2a4.31,4.31,0,0,1,2.2.9h0l4.1,4.1,4.1,4.1a2.94,2.94,0,0,1,.9,2.2h0l.2,10.4a3.17,3.17,0,0,1-.9,2.3h0L58.5,65.3a3.14,3.14,0,0,1-4.4,0h0l-9.4-9.4-9.4-9.4a3.14,3.14,0,0,1,0-4.4h0L52.4,25a2.57,2.57,0,0,1,2.2-1ZM48.8,40.6l-1.7,1.7a.78.78,0,0,0,0,1.1l10,10a.78.78,0,0,0,1.1,0l1.7-1.7a.78.78,0,0,0,0-1.1l-10-10A.78.78,0,0,0,48.8,40.6Zm4.7-4.7-1.7,1.7a.78.78,0,0,0,0,1.1l10,10a.78.78,0,0,0,1.1,0L64.6,47a.78.78,0,0,0,0-1.1l-10-10A.78.78,0,0,0,53.5,35.9Zm16.1-5a3.11,3.11,0,1,0,0,4.4A3.14,3.14,0,0,0,69.6,30.9Z">
+                                    </path>
+                                </g>
+                            </g>
+                        </svg>
+                        Pricing
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="account" onclick="toggleProfileMenu(event)">
+
+            <div class="avatar">
+                <img src="/BUF/darkavatar.png" alt="Profile" id="avatarimg1">
+            </div>
+            <div class="svg">
+                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <path d="M19 9L12 15L5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="profile-menu" id="profileMenu">
+
+                <div class="menu-header">
+                    <img src="/BUF/darkavatar.png" alt="Profile" id="avatarimg2">
+                    <div class="user-details">
+                        <h4 id="username">ANISH PANDA</h4>
+                        <p id="useremail">anishpanda2006@gmail.com</p>
+                    </div>
+                </div>
+
+                <ul class="menu-list">
+                    <li><a href="/BUF/UserProfile/index.jsp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg> My Profile</a></li>
+
+                    <li class="disabled"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg> Buganizer <span class="icon-right">🔒</span></a></li>
+                    <li class="disabled"><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="8" y1="6" x2="21" y2="6" />
+                                <line x1="8" y1="12" x2="21" y2="12" />
+                                <line x1="8" y1="18" x2="21" y2="18" />
+                                <line x1="3" y1="6" x2="3.01" y2="6" />
+                                <line x1="3" y1="12" x2="3.01" y2="12" />
+                                <line x1="3" y1="18" x2="3.01" y2="18" />
+                            </svg> Sessions <span class="icon-right">🔒</span></a></li>
+                    <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="12" y1="18" x2="12" y2="12" />
+                                <line x1="9" y1="15" x2="15" y2="15" />
+                            </svg> New Features <span class="badge-new">New</span></a></li>
+                    <li><a href="#" onclick="toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                            </svg> <span class="themeSwitch">Dark Mode</span> </a></li>
+                    <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                            </svg> Notification <span class="icon-right">›</span></a></li>
+                </ul>
+
+                <div class="menu-divider"></div>
+
+                <a href="/BUF/logout.jsp" class="logout-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    Logout
+                </a>
+            </div>
+
+
+        </div>
+    </header>
+
+
+
+
+
+    <main>
+		
+		<div class="buf-promo-section">
+    <h2 class="buf-promo-title">Your Entire Interview Prep<br>Journey Simplified in ONE STOP</h2>
+    
+    <p class="buf-promo-desc">
+        Trusted by 1M+ learners, BUF simplifies your interview preparation by<br>
+        bringing everything high-quality under one umbrella. It saves you the<br>
+        time and confusion that many candidates waste while hopping between<br>
+        multiple resources - and regret later...
+    </p>
+
+    <div class="buf-promo-actions">
+        <button class="buf-btn-secondary"  onclick="window.location.href='/BUF/Plus/Home/index.jsp'">Try Free Preview</button>
+        <button class="buf-btn-primary" onclick="window.location.href='#pricing'">Upgrade Now &rarr;</button>
+    </div>
+</div>
+       
+       
+        <div class="tuf-stats-container">
+            <div class="tuf-stats-content">
+                <h1 class="tuf-number">15,24,028+</h1>
+                <h2 class="tuf-heading">Engineers learning on BUF</h2>
+                <p class="tuf-description">
+                    From YouTube to LinkedIn, our global community<br>
+                    keeps growing every day. BUF is the go-to place<br>
+                    for engineers preparing for tech interviews.
+                </p>
+
+                <div class="tuf-social-links">
+                    <div class="tuf-social-item">
+                        <div class="tuf-icon youtube-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </div>
+                        <div class="tuf-social-text">
+                            <span class="tuf-social-title">1M subscribers</span>
+                            <span class="tuf-social-handle">@boostuforward</span>
+                        </div>
+                    </div>
+
+                    <div class="tuf-divider"></div>
+
+                    <div class="tuf-social-item">
+                        <div class="tuf-icon linkedin-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </div>
+                        <div class="tuf-social-text">
+                            <span class="tuf-social-title">913k+ followers</span>
+                            <span class="tuf-social-handle">Raj Vikramaditya</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+		             
+                    
+       <div class="buf-test-section">
+	    <div class="buf-test-header">
+	        <h2 class="buf-test-title">
+	            <span class="buf-test-muted">Coders that</span><br>
+	            turned around their careers
+	        </h2>
+	        <div class="buf-test-stats">15,24,028+ Learners!</div>
+	    </div>
+
+    <div class="buf-marquee-wrapper">
+        <div class="buf-marquee-track buf-scroll-left">
+            <div class="buf-marquee-group">
+                <div class="buf-card">
+                    <div class="buf-card-header">
+                        <div class="buf-avatar">
+                        </div> <span class="buf-name">Anusha Jha</span>
+                        <div class="buf-linkedin">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                    </div>
+                    <p class="buf-card-text">My journey truly began in the third year of my college. I lacked consistency in DSA practice even though my computer science fundamentals were strong... <span class="buf-read-more">Read more</span></p>
+                    <div class="buf-card-footer">ADMM Analyst</div>
+                </div>
+
+                <div class="buf-card">
+                    <div class="buf-card-header">
+                        <div class="buf-avatar"></div> <span class="buf-name">Vishnupriya</span>
+                        <div class="buf-linkedin">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                    </div>
+                    <p class="buf-card-text">When I started college, I was initially more drawn to the management domain, as I believed the software field might not be the right fit for me... <span class="buf-read-more">Read more</span></p>
+                    <div class="buf-card-footer">Software Developer Intern</div>
+                </div>
+            </div>
+
+            <div class="buf-marquee-group" aria-hidden="true">
+                <div class="buf-card">
+                    <div class="buf-card-header">
+                        <div class="buf-avatar"></div>
+                        <span class="buf-name">Anusha Jha</span>
+                        <div class="buf-linkedin">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                    </div>
+                    <p class="buf-card-text">My journey truly began in the third year of my college. I lacked consistency in DSA practice even though my computer science fundamentals were strong... <span class="buf-read-more">Read more</span></p>
+                    <div class="buf-card-footer">ADMM Analyst</div>
+                </div>
+
+                <div class="buf-card">
+                    <div class="buf-card-header">
+                        <div class="buf-avatar"></div>
+                        <span class="buf-name">Vishnupriya</span>
+                        <div class="buf-linkedin">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                    </div>
+                    <p class="buf-card-text">When I started college, I was initially more drawn to the management domain, as I believed the software field might not be the right fit for me... <span class="buf-read-more">Read more</span></p>
+                    <div class="buf-card-footer">Software Developer Intern</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="buf-marquee-wrapper">
+        <div class="buf-marquee-track buf-scroll-right">
+            <div class="buf-marquee-group">
+
+                <div class="buf-card">
+                    <div class="buf-card-header">
+                        <div class="buf-avatar"></div>
+                        <span class="buf-name">Jeet Undaviya</span>
+                        <div class="buf-linkedin">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                    </div>
+                    <p class="buf-card-text">BUF helped me practice DSA in a fully structured way without wasting time. The clear path, quality problems, and focused approach strengthened my preparation... <span class="buf-read-more">Read more</span></p>
+                    <div class="buf-card-footer">Software Engineer</div>
+                </div>
+            </div>
+
+             <div class="buf-marquee-group" aria-hidden="true">
+
+                <div class="buf-card">
+                    <div class="buf-card-header">
+                        <div class="buf-avatar"></div>
+                        <span class="buf-name">Jeet Undaviya</span>
+                        <div class="buf-linkedin">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                    </div>
+                    <p class="buf-card-text">BUF helped me practice DSA in a fully structured way without wasting time. The clear path, quality problems, and focused approach strengthened my preparation... <span class="buf-read-more">Read more</span></p>
+                    <div class="buf-card-footer">Software Engineer</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+		
+		
+		<div class="buf-pricing-container" id="pricing">
+    <div class="buf-pricing-header">
+        <div class="buf-pricing-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3a1 1 0 0 0-2 0v2H9V3a1 1 0 0 0-2 0v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H5V10h14v11zm0-13H5V7h14v1zM8 12h3v3H8v-3zm5 0h3v3h-3v-3z"/></svg>
+        </div>
+        <h2 class="buf-pricing-title">Affordable Plans<br><span class="buf-muted">for Everyone</span></h2>
+    </div>
+
+    <div class="buf-pricing-grid">
+        
+        <div class="buf-pricing-card">
+            <div class="buf-plan-header">
+                <span class="buf-plan-emoji">🏃</span>
+                <h3 class="buf-plan-name">Sprint <span class="buf-plan-learners">(12K+ Learners)</span></h3>
+                <p class="buf-plan-desc">Complete placement preparation</p>
+            </div>
+
+            <div class="buf-plan-toggles">
+                <button class="buf-toggle active">12 Months</button>
+                <button class="buf-toggle">48 Months</button>
+            </div>
+
+            <div class="buf-price-area">
+                <div class="buf-price-old">
+                    <span class="buf-strikethrough">₹5,899.00</span>
+                    <span class="buf-timer">⏱ 05H : 54M : 13S</span>
+                </div>
+                <div class="buf-price-current">
+                    <span class="buf-amount">₹3,657.00</span>
+                    <span class="buf-discount-tag">🏷️ 38% OFF · GROWWITHCODE</span>
+                </div>
+            </div>
+
+            <ul class="buf-features-list">
+                <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> DSA (Basics to Advanced)</li>
+                <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> DSA (Revision Pattern Sheet)</li>
+                <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> DSA (Quick Revision Sheet)</li>
+                <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> DBMS, CN and OS</li>
+                <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Aptitude and Mock Tests</li>
+                <li class="excluded"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg> Premium Problems</li>
+                <li class="excluded"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg> AI Features</li>
+                <li class="excluded"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg> Career Guidance Group Sessions</li>
+                <li class="excluded"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg> OOPs, LLD, SQL</li>
+            </ul>
+
+            <button class="buf-btn-primary full-width">Upgrade Now &rarr;</button>
+        </div>
+
+        <div class="buf-pricing-card popular-card">
+            <div class="buf-popular-banner">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                Most Popular
+            </div>
+            <div class="buf-card-inner-content">
+                <div class="buf-plan-header">
+                    <span class="buf-plan-emoji">⛰️</span>
+                    <h3 class="buf-plan-name">Pinnacle <span class="buf-plan-learners">(47K+ Learners)</span></h3>
+                    <p class="buf-plan-desc">Complete placement preparation</p>
+                </div>
+
+                <div class="buf-plan-toggles multi-toggle">
+                    <button class="buf-toggle active">12 Months</button>
+                    <button class="buf-toggle">24 Months</button>
+                    <button class="buf-toggle">
+                        48 Months
+                        <span class="buf-best-value">BEST VALUE</span>
+                    </button>
+                    <button class="buf-toggle">Lifetime</button>
+                </div>
+
+                <div class="buf-price-area">
+                    <div class="buf-price-old">
+                        <span class="buf-strikethrough">₹9,999.00</span>
+                        <span class="buf-timer">⏱ 05H : 54M : 13S</span>
+                    </div>
+                    <div class="buf-price-current">
+                        <span class="buf-amount">₹6,199.00</span>
+                        <span class="buf-discount-tag">🏷️ 38% OFF · GROWWITHCODE</span>
+                    </div>
+                </div>
+
+                <ul class="buf-features-list">
+                    <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> DSA (All tracks)</li>
+                    <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> DBMS, CN and OS</li>
+                    <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Aptitude and Mock Tests</li>
+                    <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> OOPs (Practice Included)</li>
+                    <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Low Level Design</li>
+                    <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> SQL + Data Engineering</li>
+                    <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Premium Problems</li>
+                    <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> AI features</li>
+                    <li class="included"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Career Guidance Group Sessions</li>
+                </ul>
+
+                <button class="buf-btn-primary full-width">Upgrade Now &rarr;</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+		
+		
+        <div class="faq-section">
+            <h2 class="section-title">Frequently Asked<br>Questions</h2>
+
+            <div class="faq-layout">
+                <div class="faq-sidebar">
+                    <button class="category-btn">Subscription & Future Updates</button>
+                    <button class="category-btn">Features & Functionality</button>
+                    <button class="category-btn">Course Content & Curriculum</button>
+                    <button class="category-btn">Account Management</button>
+                    <button class="category-btn">Course Access & Technical Support</button>
+                    <button class="category-btn">Mentorship & Community Support</button>
+                    <button class="category-btn">Certification</button>
+                </div>
+
+                <div class="faq-content">
+                    <details class="faq-item">
+                        <summary class="faq-question">Will I get access to new features or content released in the
+                            future?
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Absolutely!</p>
+                            <p><strong>Pinnacle users</strong> receive all upcoming features and content at <strong>no
+                                    additional cost</strong> throughout their subscription period.</p>
+                            <p><strong>Sprint users</strong> can also enjoy upcoming content by upgrading their plan
+                                anytime.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Will the videos be downloadable after the subscription ends?
+                        </summary>
+                        <div class="faq-answer">
+                            <p>No, the videos are only available for offline viewing within the app while your
+                                subscription
+                                is active.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Can I upgrade from Sprint later?</summary>
+                        <div class="faq-answer">
+                            <p>Yes, you can upgrade your plan at any time through your account dashboard.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Can we extend the validity after expiry?</summary>
+                        <div class="faq-answer">
+                            <p>Yes, you can renew your subscription to maintain access to all the materials.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Where can I find the course validity information?</summary>
+                        <div class="faq-answer">
+                            <p>You can find your course validity in your account settings under the subscription tab.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+		
+		
+    </main>
+
+
+
+    <footer>
+        <div class="logo">
+            <img alt="Tuf Logo" width="200px" height="200px" src="/BUF/BoostUForward logo with upward arrow.png"
+                style="color: #0a0a0a;">
+        </div>
+
+        <div class="about">
+            <span>
+                <a href="/BUF/AboutUs/   ">About </a>|
+                <a href="/BUF/ContactUs/">Contact Us </a>|
+                <a href="/BUF/Plus/#pricing">Pricing </a>|
+                <a href="/BUF/Terms&Conditions/">Terms and Conditions </a>|
+                <a href="/BUF/CancellationRefund/">Cancellation and Refund Policy</a>
+            </span>
+            <span style="color: #575555;">
+                Copyright © 2026 BoostUforward Private Limited | All rights reserved
+            </span>
+        </div>
+
+        <div class="socialHandle">
+            <a href="https://www.youtube.com" target="_blank">
+                <svg width="24px" height="24px" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#paint0_radial_87_7153)"></rect>
+                        <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#paint1_radial_87_7153)"></rect>
+                        <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#paint2_radial_87_7153)"></rect>
+                        <path
+                            d="M23 10.5C23 11.3284 22.3284 12 21.5 12C20.6716 12 20 11.3284 20 10.5C20 9.67157 20.6716 9 21.5 9C22.3284 9 23 9.67157 23 10.5Z"
+                            fill="white"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M16 21C18.7614 21 21 18.7614 21 16C21 13.2386 18.7614 11 16 11C13.2386 11 11 13.2386 11 16C11 18.7614 13.2386 21 16 21ZM16 19C17.6569 19 19 17.6569 19 16C19 14.3431 17.6569 13 16 13C14.3431 13 13 14.3431 13 16C13 17.6569 14.3431 19 16 19Z"
+                            fill="white"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M6 15.6C6 12.2397 6 10.5595 6.65396 9.27606C7.2292 8.14708 8.14708 7.2292 9.27606 6.65396C10.5595 6 12.2397 6 15.6 6H16.4C19.7603 6 21.4405 6 22.7239 6.65396C23.8529 7.2292 24.7708 8.14708 25.346 9.27606C26 10.5595 26 12.2397 26 15.6V16.4C26 19.7603 26 21.4405 25.346 22.7239C24.7708 23.8529 23.8529 24.7708 22.7239 25.346C21.4405 26 19.7603 26 16.4 26H15.6C12.2397 26 10.5595 26 9.27606 25.346C8.14708 24.7708 7.2292 23.8529 6.65396 22.7239C6 21.4405 6 19.7603 6 16.4V15.6ZM15.6 8H16.4C18.1132 8 19.2777 8.00156 20.1779 8.0751C21.0548 8.14674 21.5032 8.27659 21.816 8.43597C22.5686 8.81947 23.1805 9.43139 23.564 10.184C23.7234 10.4968 23.8533 10.9452 23.9249 11.8221C23.9984 12.7223 24 13.8868 24 15.6V16.4C24 18.1132 23.9984 19.2777 23.9249 20.1779C23.8533 21.0548 23.7234 21.5032 23.564 21.816C23.1805 22.5686 22.5686 23.1805 21.816 23.564C21.5032 23.7234 21.0548 23.8533 20.1779 23.9249C19.2777 23.9984 18.1132 24 16.4 24H15.6C13.8868 24 12.7223 23.9984 11.8221 23.9249C10.9452 23.8533 10.4968 23.7234 10.184 23.564C9.43139 23.1805 8.81947 22.5686 8.43597 21.816C8.27659 21.5032 8.14674 21.0548 8.0751 20.1779C8.00156 19.2777 8 18.1132 8 16.4V15.6C8 13.8868 8.00156 12.7223 8.0751 11.8221C8.14674 10.9452 8.27659 10.4968 8.43597 10.184C8.81947 9.43139 9.43139 8.81947 10.184 8.43597C10.4968 8.27659 10.9452 8.14674 11.8221 8.0751C12.7223 8.00156 13.8868 8 15.6 8Z"
+                            fill="white"></path>
+                        <defs>
+                            <radialGradient id="paint0_radial_87_7153" cx="0" cy="0" r="1"
+                                gradientUnits="userSpaceOnUse"
+                                gradientTransform="translate(12 23) rotate(-55.3758) scale(25.5196)">
+                                <stop stop-color="#B13589"></stop>
+                                <stop offset="0.79309" stop-color="#C62F94"></stop>
+                                <stop offset="1" stop-color="#8A3AC8"></stop>
+                            </radialGradient>
+                            <radialGradient id="paint1_radial_87_7153" cx="0" cy="0" r="1"
+                                gradientUnits="userSpaceOnUse"
+                                gradientTransform="translate(11 31) rotate(-65.1363) scale(22.5942)">
+                                <stop stop-color="#E0E8B7"></stop>
+                                <stop offset="0.444662" stop-color="#FB8A2E"></stop>
+                                <stop offset="0.71474" stop-color="#E2425C"></stop>
+                                <stop offset="1" stop-color="#E2425C" stop-opacity="0"></stop>
+                            </radialGradient>
+                            <radialGradient id="paint2_radial_87_7153" cx="0" cy="0" r="1"
+                                gradientUnits="userSpaceOnUse"
+                                gradientTransform="translate(0.500002 3) rotate(-8.1301) scale(38.8909 8.31836)">
+                                <stop offset="0.156701" stop-color="#406ADC"></stop>
+                                <stop offset="0.467799" stop-color="#6A45BE"></stop>
+                                <stop offset="1" stop-color="#6A45BE" stop-opacity="0"></stop>
+                            </radialGradient>
+                        </defs>
+                    </g>
+                </svg>
+            </a>
+            <a href="https://www.linkedin.com">
+                <svg width="24px" height="24px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <path fill="#0A66C2"
+                            d="M12.225 12.225h-1.778V9.44c0-.664-.012-1.519-.925-1.519-.926 0-1.068.724-1.068 1.47v2.834H6.676V6.498h1.707v.783h.024c.348-.594.996-.95 1.684-.925 1.802 0 2.135 1.185 2.135 2.728l-.001 3.14zM4.67 5.715a1.037 1.037 0 01-1.032-1.031c0-.566.466-1.032 1.032-1.032.566 0 1.031.466 1.032 1.032 0 .566-.466 1.032-1.032 1.032zm.889 6.51h-1.78V6.498h1.78v5.727zM13.11 2H2.885A.88.88 0 002 2.866v10.268a.88.88 0 00.885.866h10.226a.882.882 0 00.889-.866V2.865a.88.88 0 00-.889-.864z">
+                        </path>
+                    </g>
+                </svg>
+            </a>
+            <a href="https://www.youtube.com">
+                <svg width="24px" height="24px" viewBox="0 -7 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <title>Youtube-color</title>
+                        <desc>Created with Sketch.</desc>
+                        <defs> </defs>
+                        <g id="Icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <g id="Color-" transform="translate(-200.000000, -368.000000)" fill="#CE1312">
+                                <path
+                                    d="M219.044,391.269916 L219.0425,377.687742 L232.0115,384.502244 L219.044,391.269916 Z M247.52,375.334163 C247.52,375.334163 247.0505,372.003199 245.612,370.536366 C243.7865,368.610299 241.7405,368.601235 240.803,368.489448 C234.086,368 224.0105,368 224.0105,368 L223.9895,368 C223.9895,368 213.914,368 207.197,368.489448 C206.258,368.601235 204.2135,368.610299 202.3865,370.536366 C200.948,372.003199 200.48,375.334163 200.48,375.334163 C200.48,375.334163 200,379.246723 200,383.157773 L200,386.82561 C200,390.73817 200.48,394.64922 200.48,394.64922 C200.48,394.64922 200.948,397.980184 202.3865,399.447016 C204.2135,401.373084 206.612,401.312658 207.68,401.513574 C211.52,401.885191 224,402 224,402 C224,402 234.086,401.984894 240.803,401.495446 C241.7405,401.382148 243.7865,401.373084 245.612,399.447016 C247.0505,397.980184 247.52,394.64922 247.52,394.64922 C247.52,394.64922 248,390.73817 248,386.82561 L248,383.157773 C248,379.246723 247.52,375.334163 247.52,375.334163 L247.52,375.334163 Z"
+                                    id="Youtube"> </path>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <script src="/BUF/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,493 @@
+/* ================= CSS VARIABLES & RESET ================= */
+:root {
+    --bg-dark: #0f0f0f;
+    --card-bg: #1a1a1a;
+    --border-color: #2b2b2b;
+    
+    --text-primary: #f1f5f9;
+    --text-secondary: #8b8b8b;
+    --text-muted: #6b6b6b;
+    
+    --accent-orange: #f97316; /* For username */
+    --color-easy: #10b981; /* Green */
+    --color-medium: #eab308; /* Yellow */
+    --color-hard: #ef4444; /* Red */
+    --color-toggle-bg: #2a2a2a;
+    
+    --radius-lg: 16px;
+    --radius-md: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    padding: 24px;
+    min-height: 100vh;
+}
+
+/* ================= MAIN LAYOUT ================= */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: fit-content;
+}
+
+/* Your provided snippet styling */
+.menu-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#avatarimg2 {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #333;
+}
+
+.user-details h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.user-details p {
+    font-size: 0.95rem;
+    color: var(--accent-orange);
+    font-weight: 500;
+}
+
+/* Sidebar Actions */
+.profile-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-toggle-bg);
+    border: 1px solid transparent;
+    color: var(--text-primary);
+    padding: 10px 0;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.action-btn:hover {
+    background-color: #333;
+}
+
+.action-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Basic Info */
+.basic-info {
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+}
+
+.basic-info h3 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.basic-info ul {
+    list-style: none;
+}
+
+.basic-info li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.basic-info li svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ================= RIGHT CONTENT AREA ================= */
+.content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.top-cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.bottom-cards-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* Common Card Styles */
+.dash-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.card-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Toggle Switches */
+.toggle-switch {
+    display: flex;
+    background-color: #111;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 4px;
+}
+
+.toggle-switch span {
+    padding: 4px 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+.toggle-switch span.active {
+    background-color: #333;
+    color: var(--text-primary);
+}
+
+/* ================= DSA PROGRESS CHART ================= */
+.dsa-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.dsa-chart {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    /* Simulates the chart layout from the image */
+    background: conic-gradient(
+        var(--color-easy) 0% 12%, 
+        var(--border-color) 12% 14%, 
+        var(--color-medium) 14% 30%, 
+        var(--border-color) 30% 32%,
+        var(--color-hard) 32% 35%,
+        var(--border-color) 35% 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.dsa-chart-inner {
+    width: 124px;
+    height: 124px;
+    background-color: var(--card-bg);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-main-num {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.chart-sub-num {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* Legend */
+.dsa-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    width: 100%;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.dot.easy { background-color: var(--color-easy); }
+.dot.medium { background-color: var(--color-medium); }
+.dot.hard { background-color: var(--color-hard); }
+
+.stats {
+    color: var(--text-muted);
+}
+
+/* ================= EMPTY STATE CARDS ================= */
+.empty-state-card {
+    min-height: 280px;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.empty-icon {
+    width: 120px;
+    height: auto;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+}
+
+/* ================= HEATMAP CARD ================= */
+.heatmap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.heatmap-title-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.heatmap-title-group h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.heatmap-title-group .muted {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.dropdown {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+/* Heatmap Grid Visuals */
+.heatmap-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+}
+
+.months-labels {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 24px; /* Align with grid */
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.squares-grid {
+    display: flex;
+    gap: 4px;
+}
+
+.week {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.week.spacer {
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
+    width: 40px;
+    letter-spacing: 2px;
+}
+
+.sq {
+    width: 14px;
+    height: 14px;
+    background-color: #262626;
+    border-radius: 2px;
+}
+
+/* Simulate varying activity levels */
+.sq.lv1 { background-color: #0e4429; }
+.sq.lv2 { background-color: #006d32; }
+.sq.lv3 { background-color: #26a641; }
+.sq.lv4 { background-color: #39d353; }
+
+.heatmap-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.heatmap-footer .muted {
+    color: var(--text-muted);
+}
+
+.heatmap-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+}
+
+.legend-sq {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    display: inline-block;
+}
+.legend-sq.none { background-color: #262626; }
+.legend-sq.achieved { background-color: #26a641; }
+
+
+/* ================= BOTTOM CARDS ================= */
+.profile-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.profile-icon {
+    width: 32px;
+    height: 32px;
+    background-color: #262626;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+}
+
+.profile-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+.menu-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.menu-header img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+    .top-cards-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+    .top-cards-row, .bottom-cards-row {
+        grid-template-columns: 1fr;
+    }
+    .heatmap-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}

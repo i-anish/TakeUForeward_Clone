@@ -1,0 +1,1358 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+    --bg-color: rgb(0, 0, 0);
+    --text-primary: #ffffff;
+    --text-secondary: #a0aab2;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --accent-orange: #e85d04;
+    --accent-orange-hover: #dc2f02;
+    --btn-light: #e9ecef;
+    --btn-light-hover: #f8f9fa;
+    --badge-color: #fefffe; 
+    --badge-text: black;
+    --about-hover: #c0bbbb; 
+    --faq-color: rgb(255, 255, 255);
+    --menu-hover:  #211f1f;
+}
+
+[data-theme="dark"] {
+    --bg-color: rgb(255, 255, 255);
+    --text-primary: rgb(10, 10, 10);
+    --text-secondary: rgb(116, 116, 116);
+    --card-bg: rgba(52, 47, 47, 0.05);
+    --card-border: rgba(70, 67, 67, 0.2);
+    --accent-orange: #e85d04;
+    --accent-orange-hover: #dc2f02;
+    --btn-light: #e9ecef;
+    --btn-light-hover: #b9cbdd;
+    --badge-color: #e9ecef; 
+    --card-border-hover: rgb(64, 61, 61);
+    --card-background-hover: #e9ecef;
+    --about-hover: #100f0f;                                  
+    --faq-color: black;   
+    --menu-hover: #b2acac;                                      
+} 
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+header {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(7px);
+
+    width: 1130px;
+    height: 53px;
+
+    /* CHANGED: Fixed positioning allows smooth floating animations */
+    position: fixed;
+    top: 4px;
+
+    /* CHANGED: This perfectly centers the header regardless of width */
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+
+    border-radius: 47px;
+
+    transition: all 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+header.scrolled {
+    top: 12px;
+    width: 1100px;
+    height: 63px;
+    border: 2px solid #525354;
+    border-radius: 47px;
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 92px;
+    height: 40px;
+    border: none;
+    outline: none;
+    border-radius: 25px;
+}
+
+.svg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 7px
+}
+
+.account:hover {
+    border: 2px solid rgb(114, 112, 112);
+    cursor: pointer;
+}
+
+nav>ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 46px;
+    margin: 0;
+    padding: 0;
+}
+
+nav>ul>li>a svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    /* removes baseline gap */
+    flex-shrink: 0;
+    /* prevents squishing */
+}
+
+nav>ul>li>a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* tighter spacing */
+    color: var(--text-primary);
+    white-space: nowrap;
+    /* prevent wrapping */
+}
+
+nav>ul>li>a:hover {
+
+    cursor: pointer;
+    color: rgb(226, 150, 19);
+}
+
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0);
+    margin: 5px;
+    /* overflow: hidden; */
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    /* Ensures the image covers the container without distortion */
+}
+
+/* Main section code */
+
+.main-image{
+    position: absolute;
+    top: 50%;
+    right: 1%;
+    transform: translate(-100px, -50%);
+    width: 500px;
+    height: 400px;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    margin-top: 100px;
+
+}
+
+/* --- Header Section --- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--badge-color);
+    border: 1px solid var(--card-border);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--badge-text);
+    margin-bottom: 24px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: #4ade80;
+    border-radius: 50%;
+    margin-right: 10px;
+    box-shadow: 0 0 10px #4ade80;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+    }
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+/* --- CTA Section --- */
+.cta-wrapper {
+    display: inline-flex;
+    gap: 16px;
+    padding: 12px;
+    border-radius: 16px;
+    margin-bottom: 50px;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+
+
+button {
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-light {
+    background-color: var(--btn-light);
+    color: #1a1a1a;
+}
+
+.btn-light:hover {
+    background-color: var(--btn-light-hover);
+    transform: translateY(-2px);
+}
+
+.btn-orange {
+    background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-hover));
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(232, 93, 4, 0.3);
+}
+
+.btn-orange:hover {
+    box-shadow: 0 6px 20px rgba(232, 93, 4, 0.5);
+    transform: translateY(-2px);
+}
+
+/* --- Feature Cards Section --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    border-color: var(--card-border-hover);
+    background: var(--card-background-hover)
+}
+
+
+.icon-container {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.card p {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+footer {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    height: 150px;
+    background-color: var(--bg-color);
+    padding: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+.about {
+    display: flex;
+    flex-direction: column;
+    /* This forces the spans to stack vertically */
+    align-items: center;
+    /* This centers the spans horizontally */
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.about span a {
+    color: inherit;
+    /* Makes links inherit text color from parent */
+    text-decoration: none;
+    /* Removes underlines from links */
+    margin: 0 5px;
+    /* Adds a tiny bit of space around the links */
+}
+
+.about span a:hover {
+    color: var(--about-hover);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* FAQ PART  */
+
+.faq-section {
+    max-width: 1200px;
+    /* Wider container to fit both columns */
+    margin: 0 auto;
+    margin-top: 100px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+/* The flex container that holds the sidebar and the accordion */
+.faq-layout {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+    /* Keeps items at the top */
+}
+
+/* --- Sidebar (Left Column) --- */
+.faq-sidebar {
+    flex: 0 0 300px;
+    /* Fixed width of 300px, doesn't grow or shrink */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.category-btn {
+    background: transparent;
+    color: var(--faq-color);
+    border: 1px solid #464545;
+    padding: 14px 20px;
+    border-radius: 30px;
+    /* Gives the pill shape */
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.category-btn:hover {
+    border-color: #555;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Optional: Style for the currently selected category */
+.category-btn.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #555;
+}
+
+/* --- Accordion Content (Right Column) --- */
+.faq-content {
+    width:2500px;
+    flex: 1;
+    /* Takes up all remaining space */
+    background-color: var(--bg-color);
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    overflow: hidden;
+    /* Keeps the rounded corners clean */
+}
+
+.faq-item {
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.faq-question {
+    padding: 24px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+
+/* Chevron Arrow */
+.faq-question::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #888;
+    border-bottom: 2px solid #888;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+}
+
+details[open] .faq-question::after {
+    transform: rotate(225deg);
+    margin-top: 5px;
+}
+
+.faq-answer {
+    padding: 0 20px 24px 20px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.faq-answer p {
+    margin-bottom: 16px;
+}
+
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+.faq-answer strong {
+    color: var(--accent-orange);
+}
+
+
+
+
+
+
+
+/* The Menu Box */
+.profile-menu {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 280px;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eaeaea;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    z-index: 1000;
+    font-family: inherit;
+    color: var(--text-primary);
+}
+
+/* Show class toggled by JS */
+.profile-menu.show {
+    display: flex;
+}
+
+/* Header inside menu */
+.menu-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.menu-header img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.user-details h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.user-details p {
+    margin: 4px 0 0 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* List Items */
+.menu-list {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+}
+
+.menu-list li a {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.menu-list li a:hover {
+    background-color: var(--menu-hover);
+}
+
+.menu-list li a svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    color: #666;
+}
+
+/* Specific item styles */
+.disabled a {
+    color: #b0b0b0 !important;
+    pointer-events: none; /* Prevents clicking */
+}
+
+.disabled a svg {
+    color: #b0b0b0 !important;
+}
+
+.icon-right {
+    margin-left: auto; /* Pushes it to the far right */
+    color: #a0a0a0;
+}
+
+.badge-new {
+    margin-left: auto;
+    background-color: #dbeafe;
+    color: #3b82f6;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.menu-divider {
+    height: 1px;
+    background-color: #eaeaea;
+    margin: 0;
+}
+
+/* Logout Button */
+.logout-link {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    color: #ef4444;
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.logout-link:hover {
+    background-color: var();
+}
+
+.logout-link svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+}
+
+
+
+
+.tuf-stats-container {
+    width: 100%;
+    max-width: 1000px; /* Fits comfortably inside your main layout */
+    margin: 100px auto; /* Provides spacing above and below */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.tuf-stats-content {
+    width: 100%;
+}
+
+.tuf-number {
+    color: var(--accent-orange);
+    font-size: clamp(3rem, 5vw, 4rem);
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.02em;
+}
+
+.tuf-heading {
+    color: var(--text-primary);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 600;
+    margin: 0 0 20px 0;
+    letter-spacing: -0.02em;
+}
+
+.tuf-description {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 auto 48px auto;
+    max-width: 500px;
+}
+
+/* Social Links Layout */
+.tuf-social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap; 
+}
+
+.tuf-social-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Fixes the massive SVG issue */
+.tuf-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; 
+}
+
+.tuf-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block; 
+}
+
+.youtube-icon {
+    color: #ff0000;
+}
+
+.linkedin-icon {
+    color: #0a66c2;
+}
+
+.tuf-social-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.tuf-social-title {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.1rem;
+    line-height: 1.2;
+}
+
+.tuf-social-handle {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.tuf-divider {
+    width: 2px;
+    height: 35px;
+    background-color: var(--card-border);
+    border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+    .tuf-social-links {
+        flex-direction: column;
+        gap: 24px;
+    }
+  
+    .tuf-divider {
+        display: none; 
+    }
+  
+    .tuf-social-item {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- BUF Testimonials Section --- */
+.buf-test-section {
+    width: 100%;
+    /* Max-width strictly limits horizontal expansion */
+    max-width: 1200px; 
+    margin: 100px auto;
+    padding: 0 20px;
+    background-color: var(--bg-color); /* Linked to your theme */
+    box-sizing: border-box;
+    /* OVERFLOW HIDDEN: This prevents the scrolling elements from breaking your page width */
+    overflow: hidden; 
+}
+
+/* Header */
+.buf-test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+
+.buf-test-title {
+    color: var(--text-primary);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.buf-test-muted {
+    color: var(--text-secondary);
+}
+
+.buf-test-stats {
+    color: var(--accent-orange);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    white-space: nowrap; /* Prevents text from breaking layout */
+}
+
+/* Marquee Structure */
+.buf-marquee-wrapper {
+    display: flex;
+    width: 100%;
+    overflow: hidden; /* Double protection against X/Y overflow */
+    gap: 16px;
+    margin-bottom: 16px;
+    /* Gradient mask to fade out the edges */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.buf-marquee-track {
+    display: flex;
+    width: max-content; /* Critical: Allows it to stretch inside the hidden wrapper */
+    gap: 16px;
+}
+
+.buf-marquee-group {
+    display: flex;
+    gap: 16px;
+    min-width: max-content;
+}
+
+/* Animations */
+.buf-scroll-left { animation: scrollLeftBuf 25s linear infinite; }
+.buf-scroll-right { animation: scrollRightBuf 25s linear infinite; }
+
+.buf-marquee-wrapper:hover .buf-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes scrollLeftBuf {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 8px)); } 
+}
+
+@keyframes scrollRightBuf {
+    from { transform: translateX(calc(-50% - 8px)); }
+    to { transform: translateX(0); }
+}
+
+/* Base Card Locks - Prevents Y-Axis Blowouts */
+.buf-card {
+    /* flex: 0 0 [width] forces the card to NEVER grow or shrink, locking it down */
+    flex: 0 0 320px; 
+    height: 280px; /* Rigid height prevents Y overflow */
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Text Card Elements */
+.buf-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    height: 32px; /* Lock header height */
+}
+
+.buf-avatar {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--card-border);
+    flex-shrink: 0;
+}
+.buf-avater img{
+	
+	object-fit:cover;
+}
+
+.buf-name {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+.buf-linkedin {
+    width: 18px;
+    height: 18px;
+    color: #0a66c2;
+    flex-shrink: 0;
+}
+
+.buf-linkedin svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.buf-card-text {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 0;
+    /* Flex-grow allows text to fill middle space safely */
+    flex-grow: 1; 
+}
+
+.buf-read-more {
+    color: var(--text-primary);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.buf-card-footer {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+/* Media Card Elements */
+.buf-media-card {
+    padding: 0; /* Remove padding for image cards */
+    background-color: var(--card-border);
+}
+
+.buf-media-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.buf-media-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px 20px 20px 20px;
+    /* Dark gradient so text is readable regardless of theme */
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: #ffffff; 
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: flex-end;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- BUF Promo Section --- */
+.buf-promo-section {
+    width: 100%;
+    max-width: 1000px; /* Matches your other containers to keep it aligned */
+    margin: 100px auto; /* Spacing above and below */
+    padding: 0 20px;
+    text-align: left; /* Forces the content to align left */
+    box-sizing: border-box;
+    margin-top: 500px 0;
+}
+
+.buf-promo-title {
+    color: var(--text-primary);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 24px 0;
+    letter-spacing: -0.02em;
+}
+
+.buf-promo-desc {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0 0 40px 0;
+    max-width: 700px; /* Keeps the paragraph from stretching too wide */
+}
+
+/* Button Layout */
+.buf-promo-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+/* Secondary Button (Try Free Preview) */
+.buf-btn-secondary {
+    background-color: var(--card-bg); /* Adapts to light/dark mode */
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.buf-btn-secondary:hover {
+    background-color: var(--card-border);
+    transform: translateY(-2px);
+}
+
+/* Primary Button (Upgrade Now) */
+.buf-btn-primary {
+    background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-hover));
+    color: #ffffff; /* Always white text on the orange button */
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(232, 93, 4, 0.3);
+}
+
+.buf-btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(232, 93, 4, 0.5);
+    transform: translateY(-2px);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Pricing Section Container --- */
+.buf-pricing-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 80px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* Header */
+.buf-pricing-header {
+    margin-bottom: 40px;
+}
+
+.buf-pricing-icon {
+    width: 48px;
+    height: 48px;
+    background-color: #bbf7d0; /* Soft green */
+    color: #166534; /* Dark green */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transform: rotate(-10deg);
+}
+
+.buf-pricing-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.buf-pricing-title {
+    color: var(--text-primary);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.buf-muted {
+    color: var(--text-secondary);
+}
+
+/* Grid Layout for Cards */
+.buf-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Base Card Styling */
+.buf-pricing-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* Highlighted Popular Card */
+.buf-pricing-card.popular-card {
+    padding: 0; /* Remove base padding so banner hits edges */
+    border: 2px solid var(--accent-orange);
+    overflow: hidden;
+    position: relative;
+}
+
+.buf-popular-banner {
+    background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-hover));
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.buf-popular-banner svg {
+    width: 18px;
+    height: 18px;
+}
+
+.buf-card-inner-content {
+    padding: 30px;
+}
+
+/* Plan Header Info */
+.buf-plan-header {
+    margin-bottom: 24px;
+}
+
+.buf-plan-emoji {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.buf-plan-name {
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+}
+
+.buf-plan-learners {
+    color: #22c55e; /* Vibrant green */
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.buf-plan-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Duration Toggles */
+.buf-plan-toggles {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.buf-plan-toggles.multi-toggle {
+    flex-wrap: wrap; /* Allows the 4-button layout to wrap */
+}
+
+.buf-toggle {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--card-border);
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    text-align: center;
+    position: relative;
+}
+
+.buf-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.buf-toggle.active {
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+}
+
+/* Best Value Badge */
+.buf-best-value {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-orange);
+    color: #ffffff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+/* Pricing Area */
+.buf-price-area {
+    border-top: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+    padding: 20px 0;
+    margin-bottom: 24px;
+}
+
+.buf-price-old {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.buf-strikethrough {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.buf-timer {
+    color: var(--accent-orange);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.buf-price-current {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.buf-amount {
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.buf-discount-tag {
+    background-color: rgba(232, 93, 4, 0.1);
+    border: 1px solid rgba(232, 93, 4, 0.3);
+    color: var(--accent-orange);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Features List */
+.buf-features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.buf-features-list li {
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.buf-features-list li svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+/* Green Checks */
+.buf-features-list li.included {
+    color: #22c55e; 
+}
+
+/* Gray Crosses */
+.buf-features-list li.excluded {
+    color: var(--text-secondary);
+}
+
+/* Primary Button Modifier */
+.buf-btn-primary.full-width {
+    width: 100%;
+    justify-content: center;
+    margin-top: auto; /* Pushes button to bottom if cards are different heights */
+}

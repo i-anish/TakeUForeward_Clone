@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boost U Forward | Authentication</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="/BUF/bLogo.png">
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+    <style>
+        .error-msg {
+            color: #ef4444; /* Red color for error */
+            font-size: 0.85rem;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-container">
+            
+            <div class="auth-header">
+                <img src="/bLogo.png" alt="BUF Logo" class="auth-logo" onerror="this.style.display='none'">
+                <h2><em>Boost <span style="color: #ea763f;">U</span> Forward</em></h2>
+                <p>Welcome back! Please enter your details.</p>
+            </div>
+
+            <div class="form-toggle">
+                <button class="toggle-btn active" onclick="switchForm('login')">Login</button>
+                <button class="toggle-btn" onclick="switchForm('signup')">Sign Up</button>
+                <div class="toggle-slider"></div>
+            </div>
+
+            <form id="login-form" class="auth-form active-form" action="/BUF/login.jsp" method="POST">
+                <div class="input-group">
+                    <label for="login-name">Full Name</label>
+                    <input type="text" id="login-name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" placeholder="Enter Password" required>
+                </div>
+
+            
+                <div class="error-msg" id="login-error">Passwords do not match. Please try again.</div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember"> Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+
+            <form id="signup-form" class="auth-form" action="/BUF/signup.jsp" method="POST">
+                <div class="input-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" name="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password" placeholder="Create a password" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" name="confirm_password" placeholder="Confirm your password" required>
+                </div>
+
+                <div class="error-msg" id="signup-error">Passwords do not match. Please try again.</div>
+
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        // Form switching logic
+        function switchForm(formType) {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const toggleBtns = document.querySelectorAll('.toggle-btn');
+            const slider = document.querySelector('.toggle-slider');
+            const headerText = document.querySelector('.auth-header p');
+
+            // Reset errors when switching forms
+            document.getElementById('login-error').style.display = 'none';
+            document.getElementById('signup-error').style.display = 'none';
+
+            if (formType === 'login') {
+                loginForm.classList.add('active-form');
+                signupForm.classList.remove('active-form');
+                
+                toggleBtns[0].classList.add('active');
+                toggleBtns[1].classList.remove('active');
+                
+                slider.style.left = '0';
+                headerText.innerText = "Welcome back! Please enter your details.";
+            } else {
+                signupForm.classList.add('active-form');
+                loginForm.classList.remove('active-form');
+                
+                toggleBtns[1].classList.add('active');
+                toggleBtns[0].classList.remove('active');
+                
+                slider.style.left = '50%';
+                headerText.innerText = "Join us and boost your journey forward.";
+            }
+        }
+
+        
+        function validatePasswordMatch(event, formPrefix) {
+            const password = document.getElementById(formPrefix + '-password').value;
+            const confirmPassword = document.getElementById(formPrefix + '-confirm-password') 
+                ? document.getElementById(formPrefix + '-confirm-password').value 
+                : password; // For login form (no confirm field)
+
+            const errorMsg = document.getElementById(formPrefix + '-error');
+
+            // Password rules:
+            // - Minimum 8 characters
+            // - Starts with capital letter
+            // - Contains at least one lowercase letter
+            // - Contains at least one digit
+            // - Contains at least one special character
+            const passwordRegex = /^(?=.*[a-z])(?=.*\d)[A-Z].*[!@#$%^&*(),.?":{}|<>]/;
+
+            if (!passwordRegex.test(password) || password.length < 8) {
+                event.preventDefault();
+                errorMsg.innerText = "Password must be at least 8 characters, start with a capital letter, and include at least one lowercase letter, one digit, and one special character.";
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Only check match for signup
+            if (formPrefix === 'signup' && password !== confirmPassword) {
+                event.preventDefault();
+                errorMsg.innerText = "Passwords do not match. Please try again.";
+                errorMsg.style.display = 'block';
+            } else {
+                errorMsg.style.display = 'none';
+            }
+        }
+
+        
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            validatePasswordMatch(event, 'login');
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', function(event) {
+            validatePasswordMatch(event, 'signup');
+        });
+    </script>
+
+</body>
+</html>
